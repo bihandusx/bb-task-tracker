@@ -1,0 +1,4 @@
+main { max-width: 480px; margin: 2rem auto; padding: 0 16px; display: grid; gap: 12px; font-family: sans-serif; }
+.row { display: flex; gap: 8px; }
+input[type="text"], input:not([type]), input[type="password"] { flex: 1; padding: 8px; }
+button { padding: 8px 12px; }

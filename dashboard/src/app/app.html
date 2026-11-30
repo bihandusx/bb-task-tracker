@@ -1,0 +1,31 @@
+<main>
+  <h1>Task Dashboard (Angular)</h1>
+
+  @if (!token()) {
+    <input placeholder="Email" [(ngModel)]="email" />
+    <input placeholder="Password" type="password" [(ngModel)]="password" />
+    <button (click)="signIn()">Sign in</button>
+  } @else {
+    <div class="row">
+      <input placeholder="New task" [(ngModel)]="title" />
+      <button (click)="add()">Add</button>
+    </div>
+
+    <ul>
+      @for (t of tasks(); track t.id) {
+        <li>
+          <label>
+            <input type="checkbox" [checked]="t.done" (change)="toggle(t)" />
+            {{ t.title }}
+          </label>
+        </li>
+      }
+    </ul>
+
+    <button (click)="signOut()">Sign out</button>
+  }
+
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+</main>
